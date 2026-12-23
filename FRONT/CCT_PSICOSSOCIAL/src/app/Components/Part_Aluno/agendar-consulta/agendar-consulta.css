@@ -1,0 +1,717 @@
+/* =========================================
+   CORES E CONFIGURAÇÕES GERAIS
+========================================= */
+
+:host {
+  display: block;
+
+  --roxo: #4b176f;
+  --roxo-escuro: #591e83;
+  --roxo-claro: #7b45a5;
+  --lilas: #f3eaf7;
+  --lilas-suave: #faf6fc;
+  --rosa: #f65b9b;
+  --verde: #a8df52;
+  --amarelo: #ffd44f;
+  --texto: #30233b;
+  --branco: #ffffff;
+
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================
+   HERO / TÍTULO DA PÁGINA
+========================================= */
+
+.agendamento-hero {
+  padding: 45px 0;
+  background: linear-gradient(110deg, #fbf7fc 0%, #f4eaf8 55%, #ffffff 100%);
+  border-bottom: 1px solid #eee4f3;
+}
+
+/* O .hero-conteudo usa só o alinhamento do .container,
+   igual ao formulário logo abaixo */
+
+.badge-sigilo {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.agendamento-hero h1 {
+  max-width: 820px;
+  color: var(--roxo);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.agendamento-hero h1 span {
+  color: var(--roxo-claro);
+}
+
+.agendamento-hero p {
+  max-width: 650px;
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SEÇÃO PRINCIPAL (GRID FORMULÁRIO + SIDEBAR)
+========================================= */
+
+.agendamento-secao {
+  padding: 45px 0 80px;
+  background: var(--lilas-suave);
+}
+
+.agendamento-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* =========================================
+   CARD DO FORMULÁRIO E BLOCOS DE PASSOS
+========================================= */
+
+.form-card {
+  background: var(--branco);
+  padding: 38px;
+  border-radius: 30px;
+  border: 1px solid #eee4f3;
+  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form-bloco {
+  padding-bottom: 28px;
+  border-bottom: 1px solid #f1e6f6;
+}
+
+.form-bloco:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.form-bloco h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--roxo);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.form-bloco h2 span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--roxo);
+  color: var(--branco);
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PASSO 1: INPUTS E CAMPOS DUPLOS
+========================================= */
+
+.campos-duplos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.campos-duplos:last-child {
+  margin-bottom: 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label,
+.label-horarios {
+  color: var(--roxo);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 15px;
+  border: 1.5px solid #e4d4ec;
+  background: #fcf9fe;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--roxo);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(75, 23, 111, 0.08);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PASSO 2: ESPECIALIDADE (CARDS DE OPÇÃO)
+========================================= */
+
+.opcoes-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.opcao-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1.5px solid #e4d4ec;
+  background: #fcf9fe;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.opcao-item input[type="radio"] {
+  display: none;
+}
+
+.opcao-item:hover {
+  border-color: var(--roxo-claro);
+  background: #f6eefb;
+  transform: translateY(-2px);
+}
+
+.opcao-item.selecionado {
+  border-color: var(--roxo);
+  background: var(--lilas);
+  box-shadow: 0 8px 20px rgba(75, 23, 111, 0.12);
+}
+
+.opcao-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.opcao-icone.roxo {
+  background: #e9d7f4;
+  color: var(--roxo);
+}
+
+.opcao-icone.rosa {
+  background: #ffd9e8;
+  color: #b01856;
+}
+
+.opcao-item strong {
+  display: block;
+  color: var(--roxo);
+  font-size: 15.5px;
+  margin-bottom: 3px;
+}
+
+.opcao-item span {
+  display: block;
+  color: #635370;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   PASSO 3: HORÁRIOS DISPONÍVEIS
+========================================= */
+
+.aviso-sem-horario {
+  margin-top: 10px;
+  padding: 14px 18px;
+  border-radius: 15px;
+  background: #fff5f9;
+  border: 1px dashed #f3b5ce;
+  color: #9e144b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-horario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 1.5px solid #e4d4ec;
+  background: #fcf9fe;
+  color: var(--texto);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-horario div {
+  font-size: 13px;
+  color: #635370;
+  font-weight: 600;
+}
+
+.btn-horario strong {
+  font-size: 15px;
+  color: var(--roxo);
+}
+
+.btn-horario:hover {
+  border-color: var(--roxo-claro);
+  background: var(--lilas);
+  transform: translateY(-2px);
+}
+
+.btn-horario.ativo {
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  border-color: var(--roxo);
+  color: var(--branco);
+  box-shadow: 0 8px 18px rgba(75, 23, 111, 0.22);
+}
+
+.btn-horario.ativo div,
+.btn-horario.ativo strong {
+  color: var(--branco);
+}
+
+/* =========================================
+   PASSO 4: CHECK-IN INTERATIVO E ACOLHEDOR
+========================================= */
+
+.texto-acolhimento {
+  color: #5d4b6e;
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  background: var(--lilas-suave);
+  padding: 14px 18px;
+  border-radius: 16px;
+  border-left: 4px solid var(--rosa);
+}
+
+.emocoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.card-emocao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 15px 10px;
+  border-radius: 18px;
+  border: 1.5px solid #e6d7ef;
+  background: #fcf9fe;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.card-emocao:hover {
+  transform: translateY(-3px);
+  border-color: var(--roxo-claro);
+  background: #f5ecfa;
+}
+
+.card-emocao.selecionado {
+  background: linear-gradient(145deg, #f3eaf7, #fce6f0);
+  border-color: var(--roxo);
+  box-shadow: 0 6px 16px rgba(75, 23, 111, 0.14);
+  transform: translateY(-2px);
+}
+
+.emoji-grande {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.card-emocao strong {
+  color: var(--roxo);
+  font-size: 13.5px;
+}
+
+.card-emocao small {
+  color: #6b5b78;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+/* Cards de ritmo / urgência */
+.urgencia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.card-urgencia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid #e6d7ef;
+  background: #fcf9fe;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.card-urgencia:hover {
+  border-color: var(--roxo-claro);
+  background: #f5ecfa;
+}
+
+.card-urgencia.selecionado {
+  background: var(--roxo);
+  border-color: var(--roxo);
+  color: var(--branco);
+  box-shadow: 0 6px 16px rgba(75, 23, 111, 0.2);
+}
+
+.card-urgencia.selecionado strong,
+.card-urgencia.selecionado small {
+  color: var(--branco);
+}
+
+.urg-emoji {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.card-urgencia strong {
+  display: block;
+  color: var(--roxo);
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.card-urgencia small {
+  display: block;
+  color: #6b5b78;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+/* Checkbox LGPD */
+.checkbox-lgpd {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f8f2fb;
+  border: 1px solid #e7d7f0;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--texto);
+  line-height: 1.55;
+}
+
+.checkbox-lgpd input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: var(--roxo);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BOTÕES E ALERTAS DE ENVIO
+========================================= */
+
+.form-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  color: var(--branco);
+  padding: 15px 30px;
+  border: none;
+  border-radius: 35px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.18);
+}
+
+.btn-principal:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.28);
+}
+
+.btn-principal:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--roxo);
+  color: var(--roxo);
+  padding: 14px 24px;
+  border-radius: 35px;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-secundario:hover {
+  background: var(--lilas);
+  transform: translateY(-2px);
+}
+
+.alerta-sucesso {
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #eaf9d7;
+  border: 1.5px solid #bfe68c;
+  color: #234404;
+}
+
+.alerta-sucesso strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.alerta-sucesso p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.link-ver {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--roxo);
+  text-decoration: underline;
+}
+
+/* =========================================
+   COLUNA LATERAL (SIDEBAR INFO)
+========================================= */
+
+.sidebar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resumo-card {
+  background: var(--branco);
+  padding: 30px;
+  border-radius: 28px;
+  border: 1px solid #eee4f3;
+  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.04);
+}
+
+.resumo-card h3 {
+  color: var(--roxo);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.linha-decorativa {
+  width: 55px;
+  height: 4px;
+  background: var(--rosa);
+  border-radius: 10px;
+  margin: 12px 0 20px;
+}
+
+.resumo-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.resumo-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px dashed #eadbf2;
+  font-size: 14px;
+}
+
+.resumo-lista li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.resumo-lista span {
+  color: #6b5b78;
+}
+
+.resumo-lista strong {
+  color: var(--roxo);
+  text-align: right;
+}
+
+.aviso-card {
+  padding: 28px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #eee0f4, #e7d5ef);
+  text-align: center;
+}
+
+.aviso-icone {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.aviso-card h4 {
+  color: var(--roxo);
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.aviso-card p {
+  color: var(--texto);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.urgencia-card {
+  padding: 24px 26px;
+  border-radius: 26px;
+  background: #fff4f8;
+  border: 1.5px solid #ffd4e5;
+}
+
+.urgencia-card h4 {
+  color: #a61b52;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.urgencia-card p {
+  color: #5c3044;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1050px) {
+  .agendamento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-card {
+    padding: 24px 18px;
+  }
+
+  .campos-duplos,
+  .opcoes-cards,
+  .urgencia-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-acoes {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn-principal,
+  .btn-secundario {
+    width: 100%;
+  }
+}

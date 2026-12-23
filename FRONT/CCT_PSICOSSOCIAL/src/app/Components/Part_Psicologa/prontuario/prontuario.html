@@ -1,0 +1,158 @@
+<app-menu-psicologo></app-menu-psicologo>
+
+<section class="pagina-hero">
+  <div class="container hero-conteudo">
+    <span class="badge-sigilo">🔒 Sigilo Profissional • LGPD &amp; ECA</span>
+    <h1>Prontuário <span>Psicossocial</span></h1>
+    <p>Registre a evolução de cada sessão e consulte o histórico do aluno selecionado.</p>
+  </div>
+</section>
+
+<section class="pagina-secao">
+  <div class="container pagina-grid">
+    <form class="form-card" (ngSubmit)="salvarProntuario()">
+      <h2 class="titulo-secao">Nova sessão</h2>
+
+      <div class="ficha-aluno">
+        <div class="avatar" aria-hidden="true">📋</div>
+        <div class="ficha-aluno-campos">
+          <div class="campo-linha">
+            <label for="aluno">Aluno</label>
+            <select
+              id="aluno"
+              name="idAluno"
+              required
+              [(ngModel)]="idAluno"
+              (ngModelChange)="selecionarAluno()"
+            >
+              <option [ngValue]="0">Selecione o aluno</option>
+              @for (aluno of alunos(); track $index) {
+                <option [ngValue]="obterIdAluno(aluno)">{{ obterNome(aluno) }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="campo-linha">
+            <label for="consulta">Atendimento realizado</label>
+            <select
+              id="consulta"
+              name="idConsulta"
+              required
+              [disabled]="idAluno <= 0"
+              [(ngModel)]="idConsulta"
+            >
+              <option [ngValue]="0">Selecione o atendimento</option>
+              @for (consulta of consultas(); track consulta.IdConsulta) {
+                <option [ngValue]="consulta.IdConsulta">
+                  {{ consulta.DataHora | date:'dd/MM/yyyy HH:mm' }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+
+      @if (mensagemErro) {
+        <p class="form-mensagem erro" role="alert">{{ mensagemErro }}</p>
+      }
+      @if (mensagemSucesso) {
+        <p class="form-mensagem sucesso" role="status">{{ mensagemSucesso }}</p>
+      }
+
+      @if (idAluno > 0 && consultas().length === 0) {
+        <p class="historico-vazio">Não há atendimentos realizados disponíveis para registro.</p>
+      }
+
+      <section class="bloco">
+        <div class="bloco-titulo"><span class="bloco-num">1</span><label for="evolucao">Registro de evolução</label></div>
+        <textarea
+          id="evolucao"
+          name="registroEvolucao"
+          maxlength="1000"
+          placeholder="Como foi a sessão? O que o aluno trouxe?"
+          required
+          [(ngModel)]="registroEvolucao"
+        ></textarea>
+        <small>Até 1000 caracteres</small>
+      </section>
+
+      <section class="bloco">
+        <div class="bloco-titulo"><span class="bloco-num">2</span><label for="hipotese">Hipótese</label></div>
+        <textarea
+          id="hipotese"
+          name="hipotese"
+          maxlength="1000"
+          placeholder="Hipótese clínica, se houver"
+          [(ngModel)]="hipotese"
+        ></textarea>
+        <small>Até 1000 caracteres</small>
+      </section>
+
+      <section class="bloco">
+        <div class="bloco-titulo"><span class="bloco-num">3</span><label for="plano">Plano de ação</label></div>
+        <textarea
+          id="plano"
+          name="planoAcao"
+          maxlength="1000"
+          placeholder="Próximos passos e combinados"
+          [(ngModel)]="planoAcao"
+        ></textarea>
+        <small>Até 1000 caracteres</small>
+      </section>
+
+      <div class="form-rodape">
+        <button type="button" class="btn-texto" (click)="limpar()">Limpar</button>
+        <button
+          type="submit"
+          class="btn-principal"
+          [disabled]="idAluno <= 0 || idConsulta <= 0"
+        >
+          Salvar registro
+        </button>
+      </div>
+    </form>
+
+    <aside class="lado">
+      <div class="historico-card">
+        <h2 class="titulo-secao">Histórico de sessões</h2>
+        @if (idAluno <= 0) {
+          <p class="historico-vazio">Selecione um aluno para consultar o histórico.</p>
+        } @else if (historico().length === 0) {
+          <p class="historico-vazio">Nenhum registro de sessão encontrado para {{ nomeAlunoSelecionado() }}.</p>
+        } @else {
+          <ol class="linha-tempo">
+            @for (registro of historico(); track registro.IdProntuario) {
+              <li>
+                <details>
+                  <summary>
+                    <strong>Sessão {{ registro.NumeroSessao }}</strong>
+                    <span>{{ registro.CriadoEm | date:'dd/MM/yyyy' }}</span>
+                  </summary>
+                  <div class="sessao">
+                    <h4>Evolução</h4>
+                    <p>{{ registro.RegistroEvolucao }}</p>
+                    @if (registro.Hipotese) {
+                      <h4>Hipótese</h4>
+                      <p>{{ registro.Hipotese }}</p>
+                    }
+                    @if (registro.PlanoAcao) {
+                      <h4>Plano de ação</h4>
+                      <p>{{ registro.PlanoAcao }}</p>
+                    }
+                  </div>
+                </details>
+              </li>
+            }
+          </ol>
+        }
+      </div>
+
+      <div class="aviso-card">
+        <strong>Espaço seguro</strong>
+        <p>Os registros são vinculados ao aluno, ao atendimento e à psicóloga responsável.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<app-rodape></app-rodape>

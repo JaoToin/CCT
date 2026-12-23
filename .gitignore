@@ -1,0 +1,7 @@
+# Pastas de build do .NET
+**/bin/
+**/obj/
+
+# Cache do Visual Studio (opcional, mas recomendado)
+.vs/
+*.user

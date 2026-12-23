@@ -1,0 +1,459 @@
+/* =========================================
+   REDE DE APOIO - PADRÃO VISUAL CCT
+========================================= */
+
+:host {
+  display: block;
+}
+
+.pagina-rede {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: var(--branco);
+}
+
+/* =========================================
+   HERO DA REDE DE APOIO
+========================================= */
+
+.rede-hero {
+  background: linear-gradient(110deg, #fbf7fc 0%, #f4eaf8 52%, #ffffff 100%);
+  padding: 45px 0;
+  border-bottom: 1px solid #eee4f3;
+}
+
+.hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.badge-sigilo {
+  display: inline-block;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+
+.rede-hero h1 {
+  color: var(--roxo);
+  font-size: clamp(32px, 3.8vw, 50px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  margin-bottom: 14px;
+}
+
+.rede-hero h1 span {
+  color: var(--roxo-claro);
+}
+
+.rede-hero p {
+  max-width: 640px;
+  color: var(--texto);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  color: var(--branco);
+  padding: 14px 26px;
+  border-radius: 35px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.15);
+}
+
+.btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.25);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--roxo);
+  background: var(--branco);
+  color: var(--roxo);
+  padding: 13px 24px;
+  border-radius: 35px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-secundario:hover {
+  background: var(--lilas);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   CANAIS DE EMERGÊNCIA 24H
+========================================= */
+
+.emergencia-secao {
+  padding: 36px 0;
+  background: var(--branco);
+}
+
+.emergencia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.emergencia-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #faf6fc, #f5edf8);
+  border: 1px solid #eee4f3;
+  transition: 0.3s;
+}
+
+.emergencia-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(75, 23, 111, 0.08);
+}
+
+.em-icone {
+  width: 60px;
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.emergencia-card.cvv .em-icone { background: #ffb2ce; }
+.emergencia-card.samu .em-icone { background: #b9ed75; }
+.emergencia-card.disque .em-icone { background: #ffdb64; }
+
+.emergencia-card strong {
+  display: block;
+  color: var(--roxo);
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.emergencia-card span {
+  display: block;
+  color: var(--texto);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL (REDE + FORMULÁRIO)
+========================================= */
+
+.rede-conteudo {
+  padding: 50px 0 70px;
+  background: var(--lilas-suave);
+}
+
+.rede-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.coluna-principal,
+.coluna-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bloco-card {
+  background: var(--branco);
+  border: 1px solid #eee4f3;
+  border-radius: 28px;
+  padding: 30px;
+  box-shadow: 0 10px 28px rgba(75, 23, 111, 0.05);
+}
+
+.bloco-card.destaque-cadastro {
+  border-top: 5px solid var(--verde);
+}
+
+.tag-novo {
+  display: inline-block;
+  background: #e6f9cc;
+  color: #2f5c06;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.bloco-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.contador-rede {
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.bloco-card h2 {
+  font-size: 24px;
+  color: var(--roxo);
+  margin-bottom: 10px;
+}
+
+.bloco-card > p {
+  color: var(--texto);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.linha-decorativa {
+  width: 70px;
+  height: 4px;
+  background: var(--rosa);
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.estado-vazio {
+  background: var(--lilas-suave);
+  border: 1px dashed #d8c2e5;
+  border-radius: 20px;
+  padding: 28px;
+  text-align: center;
+  color: #5c4b6b;
+  font-size: 14.5px;
+}
+
+/* Cards de Serviços Parceiros */
+.servicos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.servico-item {
+  background: var(--lilas-suave);
+  border: 1px solid #eee4f3;
+  border-radius: 22px;
+  padding: 22px 24px;
+  transition: 0.3s;
+}
+
+.servico-item:hover {
+  background: var(--branco);
+  box-shadow: 0 8px 22px rgba(75, 23, 111, 0.07);
+}
+
+.servico-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.acoes-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.servico-tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.servico-tag.roxo { background: #e9d8f7; color: var(--roxo); }
+.servico-tag.rosa { background: #ffd6e6; color: #9e1b52; }
+.servico-tag.verde { background: #e6f9cc; color: #2f5c06; }
+.servico-tag.amarelo { background: #fff2c6; color: #7a5800; }
+
+.badge-porta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--roxo-claro);
+  background: var(--branco);
+  border: 1px solid #e4d4ef;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.servico-item h3 {
+  color: var(--roxo);
+  font-size: 17.5px;
+  margin-bottom: 8px;
+}
+
+.servico-item p {
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.servico-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c4b6b;
+}
+
+/* =========================================
+   FORMULÁRIO LATERAL & AVISO ÉTICO
+========================================= */
+
+.form-rede {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.campo-duplo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--roxo);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 1.5px solid #e4d4ef;
+  background: var(--lilas-suave);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  outline: none;
+  transition: 0.25s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--roxo-claro);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(123, 69, 165, 0.12);
+}
+
+.aviso-card {
+  background: linear-gradient(145deg, #f6ecfb, #efe0f7);
+  border: 1px solid #e2ccef;
+  border-radius: 26px;
+  padding: 24px;
+}
+
+.aviso-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--branco);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.aviso-card h4 {
+  color: var(--roxo);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.aviso-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+  .hero-flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .emergencia-grid,
+  .rede-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .campo-duplo {
+    grid-template-columns: 1fr;
+  }
+
+  .bloco-card {
+    padding: 22px 18px;
+  }
+}

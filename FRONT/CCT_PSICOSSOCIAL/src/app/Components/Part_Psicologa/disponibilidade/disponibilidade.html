@@ -1,0 +1,114 @@
+<app-menu-psicologo></app-menu-psicologo>
+
+<section class="disp-hero" id="disponibilidade">
+  <div class="container hero-flex">
+    <div>
+      <span class="badge-sigilo">📅 Gestão de Horários • Agenda Psicossocial</span>
+      <h1>Configurar <span>Disponibilidade</span></h1>
+      <p>
+        Selecione o dia da semana e o horário de atendimento para liberar vagas aos estudantes.
+      </p>
+    </div>
+
+    <div class="legenda-hero">
+      <span class="legenda-item"><i class="bolinha verde"></i> Horários disponíveis</span>
+    </div>
+  </div>
+</section>
+
+<section class="disp-conteudo">
+  <div class="container disp-grid">
+
+    <!-- COLUNA ESQUERDA: HORÁRIOS CADASTRADOS -->
+    <div class="bloco-card" id="horarios-cadastrados">
+      <div class="topo-card">
+        <div>
+          <h2>Horários Cadastrados</h2>
+          <p class="sub-card">Horários disponíveis para agendamento na sua agenda.</p>
+        </div>
+      </div>
+      <div class="linha-decorativa"></div>
+
+      @if (mensagemErro) {
+        <p class="msg-form erro" role="alert">{{ mensagemErro }}</p>
+      }
+
+      <div class="dias-lista">
+        @for (item of listaAgendas(); track item.IdAgenda) {
+          <article class="dia-item">
+            <div class="dia-cabecalho">
+              <div>
+                <h3>{{ nomeDia(item.Dia) }} — {{ item.Hora }}</h3>
+                <span>{{ item.LocalUnidade }}</span>
+              </div>
+              <span class="badge-ativo">{{ item.StatusAgenda }}</span>
+              <button type="button" class="link-atalho" (click)="excluirHorario(item)">
+                Excluir
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <p class="slot-vazio">Nenhum horário cadastrado na agenda ainda.</p>
+        }
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA: CADASTRAR NOVO HORÁRIO -->
+    <aside class="coluna-lateral" id="novo-bloco">
+      <div class="bloco-card">
+        <h2>Novo Horário</h2>
+        <div class="linha-decorativa"></div>
+
+        <form class="form-disp" (ngSubmit)="salvarHorario()">
+          <div class="campo">
+            <label for="dia">1. Dia da Semana *</label>
+            <select id="dia" name="dia" [(ngModel)]="dia" required>
+              <option [value]="2">Segunda-feira</option>
+              <option [value]="3">Terça-feira</option>
+              <option [value]="4">Quarta-feira</option>
+              <option [value]="5">Quinta-feira</option>
+              <option [value]="6">Sexta-feira</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="hora">2. Horário *</label>
+            <input type="time" id="hora" name="hora" [(ngModel)]="hora" required>
+          </div>
+
+          <div class="campo">
+            <label for="unidade">3. Local / Sala *</label>
+            <input
+              type="text"
+              id="unidade"
+              name="localUnidade"
+              [(ngModel)]="localUnidade"
+              placeholder="Ex: SENAI • Sala Psicossocial 01"
+              required
+            >
+          </div>
+
+          @if (mensagemSucesso) {
+            <p class="msg-form ok">{{ mensagemSucesso }}</p>
+          }
+
+          <button type="submit" class="btn-principal btn-full">
+            ✓ Adicionar horário à agenda
+          </button>
+        </form>
+      </div>
+
+      <div class="aviso-card">
+        <span class="aviso-icone">♡</span>
+        <h4>Duração Padrão</h4>
+        <p>
+          Cada sessão individual possui <strong>50 minutos</strong> de escuta
+          e <strong>10 minutos</strong> de intervalo para registro seguro no prontuário.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<app-rodape></app-rodape>

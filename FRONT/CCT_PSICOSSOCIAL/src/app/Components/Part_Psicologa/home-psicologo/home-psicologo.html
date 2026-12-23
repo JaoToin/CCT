@@ -1,0 +1,139 @@
+<div class="pagina-psicologo">
+  <app-menu-psicologo></app-menu-psicologo>
+
+  <section class="banner">
+    <div class="container banner-conteudo">
+      <div class="banner-texto">
+        <div class="selo-sigilo">Sigilo Profissional • Dados protegidos</div>
+        <h1>Olá, <span>{{ nomePsicologo }}</span></h1>
+        <h2><span></span>Painel de Acolhimento Psicossocial</h2>
+        <p>
+          Acompanhe seus atendimentos e acesse prontuários e encaminhamentos
+          com cuidado e confidencialidade.
+        </p>
+        <div class="banner-botoes">
+          <a routerLink="/psicologa/disponibilidade" class="btn-principal">Ver minha agenda</a>
+          <a routerLink="/psicologa/prontuario" class="btn-secundario">Acessar prontuários</a>
+        </div>
+      </div>
+
+      <div class="painel-resumo-dia" aria-label="Indicadores de atendimento">
+        <h3>Resumo do dia</h3>
+        @if (carregando) {
+          <p role="status">Carregando indicadores...</p>
+        } @else {
+          <div class="metricas-grid">
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ totalHoje }}</span>
+              <span class="metrica-label">Consultas hoje</span>
+            </div>
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ pendentesConfirmacao }}</span>
+              <span class="metrica-label">Agendadas hoje</span>
+            </div>
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ concluidasSemana }}</span>
+              <span class="metrica-label">Realizadas na semana</span>
+            </div>
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ encaminhamentosAtivos }}</span>
+              <span class="metrica-label">Encaminhamentos registrados</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (mensagemErro) {
+    <p class="estado-vazio" role="alert">{{ mensagemErro }}</p>
+  }
+
+  <section class="servicos">
+    <div class="container">
+      <div class="servicos-grid">
+        <a routerLink="/psicologa/disponibilidade" class="servico-card">
+          <div class="servico-icone roxo" aria-hidden="true">📅</div>
+          <div>
+            <h3>Agenda &amp; Horários</h3>
+            <p>Consulte os horários disponíveis e cadastre novas vagas.</p>
+          </div>
+        </a>
+        <a routerLink="/psicologa/prontuario" class="servico-card">
+          <div class="servico-icone rosa" aria-hidden="true">📋</div>
+          <div>
+            <h3>Prontuários</h3>
+            <p>Registre evoluções e consulte o histórico de sessões.</p>
+          </div>
+        </a>
+        <a routerLink="/psicologa/encaminhamentos" class="servico-card">
+          <div class="servico-icone verde" aria-hidden="true">🤝</div>
+          <div>
+            <h3>Encaminhamentos</h3>
+            <p>Encaminhe estudantes aos serviços cadastrados.</p>
+          </div>
+        </a>
+        <a routerLink="/psicologa/rede-apoio" class="servico-card">
+          <div class="servico-icone amarelo" aria-hidden="true">🏥</div>
+          <div>
+            <h3>Rede de Apoio</h3>
+            <p>Consulte e cadastre instituições parceiras.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="atendimentos-secao">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div>
+          <h2>Atendimentos de hoje</h2>
+          <div class="linha-decorativa"></div>
+        </div>
+        <a routerLink="/psicologa/disponibilidade" class="btn-secundario">Ver horários</a>
+      </div>
+
+      @if (carregando) {
+        <p class="estado-vazio" role="status">Carregando atendimentos...</p>
+      } @else if (mensagemErro) {
+        <p class="estado-vazio">Os atendimentos não puderam ser carregados.</p>
+      } @else if (consultasDoDia().length === 0) {
+        <p class="estado-vazio">Nenhum atendimento agendado para hoje.</p>
+      } @else {
+        <div class="lista-consultas">
+          @for (item of consultasDoDia(); track item.consulta.IdConsulta) {
+            <article class="consulta-item">
+              <div class="consulta-horario">
+                <strong>{{ item.consulta.DataHora | date:'HH:mm' }}</strong>
+                <span>{{ item.consulta.DataHora | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <div class="consulta-info">
+                <h4>{{ nomeAluno(item.aluno) }}</h4>
+                <p class="consulta-meta">
+                  {{ item.aluno.Matricula || 'Matrícula não informada' }}
+                  @if (item.aluno.Serie) { · {{ item.aluno.Serie }} }
+                  @if (item.aluno.Turno) { · {{ item.aluno.Turno }} }
+                </p>
+              </div>
+              <div class="consulta-acoes">
+                <span [class]="classeStatus(item.consulta.Status)">
+                  {{ rotuloStatus(item.consulta.Status) }}
+                </span>
+                <a
+                  [routerLink]="['/psicologa/prontuario']"
+                  [queryParams]="{ aluno: idDoAluno(item.aluno) }"
+                  class="btn-principal btn-pequeno"
+                >
+                  Abrir prontuário
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <app-rodape></app-rodape>
+</div>

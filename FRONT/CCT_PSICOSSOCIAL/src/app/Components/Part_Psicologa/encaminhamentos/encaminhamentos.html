@@ -1,0 +1,125 @@
+<app-menu-psicologo></app-menu-psicologo>
+
+<main class="pg">
+  <div class="pg-wrap">
+    <a routerLink="/psicologa/homePsicologo" class="pg-voltar">← Painel</a>
+
+    <section class="pg-card">
+      <h1 class="pg-titulo">Encaminhamentos</h1>
+      <p class="pg-sub">Encaminhe o aluno para um serviço da rede de apoio.</p>
+
+      @if (mensagemErro) {
+        <p class="pg-mensagem pg-erro" role="alert">{{ mensagemErro }}</p>
+      }
+      @if (mensagemSucesso) {
+        <p class="pg-mensagem pg-sucesso" role="status">{{ mensagemSucesso }}</p>
+      }
+
+      <form (ngSubmit)="emitirEncaminhamento()">
+        <div class="pg-dupla">
+          <div class="pg-campo">
+            <label for="aluno">Aluno *</label>
+            <select
+              id="aluno"
+              name="idAluno"
+              required
+              [(ngModel)]="idAluno"
+              (ngModelChange)="selecionarAluno()"
+            >
+              <option [ngValue]="0">Selecione</option>
+              @for (aluno of alunos(); track $index) {
+                <option [ngValue]="obterIdAluno(aluno)">{{ obterNome(aluno) }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="pg-campo">
+            <label for="rede">Rede de apoio *</label>
+            <select
+              id="rede"
+              name="idRede"
+              required
+              [(ngModel)]="idRede"
+            >
+              <option [ngValue]="0">Selecione</option>
+              @for (rede of redes(); track rede.IdRedeApoio) {
+                <option [ngValue]="rede.IdRedeApoio">{{ rede.NomeInstituicao }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="pg-dupla">
+          <div class="pg-campo">
+            <label for="tipo">Tipo de profissional *</label>
+            <input
+              id="tipo"
+              type="text"
+              name="tipoProfissional"
+              maxlength="45"
+              placeholder="Ex.: Assistente social"
+              required
+              [(ngModel)]="tipoProfissional"
+            >
+          </div>
+
+          <div class="pg-campo">
+            <label for="prioridade">Prioridade *</label>
+            <select
+              id="prioridade"
+              name="prioridade"
+              required
+              [(ngModel)]="prioridade"
+            >
+              <option value="baixa">Baixa</option>
+              <option value="média">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pg-campo">
+          <label for="motivo">Motivo técnico *</label>
+          <textarea
+            id="motivo"
+            name="motivoTecnico"
+            maxlength="250"
+            required
+            [(ngModel)]="motivoTecnico"
+          ></textarea>
+          <span class="pg-ajuda">Máximo de 250 caracteres</span>
+        </div>
+
+        <button type="submit" class="pg-btn">
+          Emitir encaminhamento
+        </button>
+      </form>
+    </section>
+
+    <section class="pg-card">
+      <h2>Encaminhamentos emitidos</h2>
+      @if (idAluno <= 0) {
+        <p class="pg-vazio">Selecione um aluno para consultar os encaminhamentos.</p>
+      } @else if (listaEncaminhamentos().length === 0) {
+        <p class="pg-vazio">Nenhum encaminhamento encontrado para este aluno.</p>
+      } @else {
+        <div class="pg-lista">
+          @for (item of listaEncaminhamentos(); track item.IdEncaminhamento) {
+            <article class="pg-item">
+              <div>
+                <strong>{{ nomeRede(item.IdRedeDeApoio) }}</strong>
+                <small>
+                  {{ item.TipoProfissional }} · {{ item.DataEmissao | date:'dd/MM/yyyy HH:mm' }}
+                </small>
+                <small>{{ item.MotivoTecnico }}</small>
+              </div>
+              <span class="pg-tag">{{ item.Prioridade }}</span>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</main>
+
+<app-rodape></app-rodape>
