@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+﻿import { Component, signal } from '@angular/core';
 import { RelatorioService, ResumoDto } from '../../../services/relatorio';
-import { PainelIndicadores } from '../painel-indicadores/painel-indicadores';
+import { PainelIndicadores } from '../../../painel-indicadores/painel-indicadores';
 import { Rodape } from '../../../rodape/rodape';
 import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
@@ -22,3 +22,4 @@ export class DashboardPsicologo {
   constructor(private srv: RelatorioService) {}
   ngOnInit() { this.srv.resumo().subscribe({ next: (r) => this.resumo.set(r), error: () => this.resumo.set({ porStatus: [], porMes: [], porPrioridade: [], alunosAtendidos: 0, relatorios: 0 }) }); }
 }
+

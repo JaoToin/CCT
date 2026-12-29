@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AutenticacaoService } from '../../../services/autenticacao';
 
@@ -29,3 +29,5 @@ export class MenuGestor {
   constructor(private auth: AutenticacaoService, private router: Router) {}
   sair() { this.auth.sair(); this.router.navigate(['/CadastroLogin']); }
 }
+
+

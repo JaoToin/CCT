@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { ResumoDto } from '../../services/relatorio';
+﻿import { Component, Input } from '@angular/core';
+import { ResumoDto } from '../services/relatorio';
 
 @Component({
   selector: 'app-painel-indicadores',
@@ -18,3 +18,4 @@ export class PainelIndicadores {
     return `${(valor / Math.max(1, ...lista.map((x) => x.total))) * 100}%`;
   }
 }
+

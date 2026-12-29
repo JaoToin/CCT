@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+﻿import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { RelatorioDto, RelatorioService } from '../../../services/relatorio';
 import { gerarPdf } from '../../../Utils/pdf';
@@ -45,3 +45,5 @@ export class RelatoriosGestao {
       ['Demanda', r.demanda], ['Procedimentos e análise', r.descricao], ['Conclusão', r.conclusao]], 'Documento confidencial.');
   }
 }
+
+
