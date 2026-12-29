@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize(Roles = "Psicologo")]
 [ApiController]
 [Route("api/[controller]")]
 public class EncaminhamentosController : ControllerBase
@@ -40,6 +43,7 @@ public class EncaminhamentosController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<EncaminhamentoDTO>> PostEncaminhamento([FromBody] EncaminhamentoDTO dto)
     {
+        dto.IdPsicologo = await _context.PsicologoId(User);
         var enc = new Encaminhamento
         {
             Idpsicologos = dto.IdPsicologo,

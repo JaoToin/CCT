@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize(Roles = "Psicologo")]
 [ApiController]
 [Route("api/[controller]")]
 public class PsicologosController : ControllerBase

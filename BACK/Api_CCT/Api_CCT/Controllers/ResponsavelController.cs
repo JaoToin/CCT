@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ResponsaveisController : ControllerBase
@@ -19,6 +22,7 @@ public class ResponsaveisController : ControllerBase
     [HttpGet("aluno/{idAluno}")]
     public async Task<ActionResult<IEnumerable<ResponsavelDTO>>> GetPorAluno(int idAluno)
     {
+        if (!await _context.PodeVer(User, idAluno)) return Forbid();
         var lista = await _context.Responsavels
             .Where(r => r.Idalunos == idAluno)
             .Select(r => new ResponsavelDTO
@@ -38,6 +42,7 @@ public class ResponsaveisController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ResponsavelDTO>> PostResponsavel([FromBody] ResponsavelDTO dto)
     {
+        if (!await _context.PodeVer(User, dto.IdAluno)) return Forbid();
         var responsavel = new Responsavel
         {
             Idalunos = dto.IdAluno,

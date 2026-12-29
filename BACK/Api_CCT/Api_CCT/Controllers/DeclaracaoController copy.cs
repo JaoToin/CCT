@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class DeclaracoesController : ControllerBase
@@ -16,6 +19,7 @@ public class DeclaracoesController : ControllerBase
         _context = context;
     }
 
+    [AllowAnonymous]
     [HttpGet("validar/{codigo}")]
     public async Task<ActionResult<DeclaracaoDTO>> ValidarDeclaracao(string codigo)
     {
@@ -37,10 +41,27 @@ public class DeclaracoesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<DeclaracaoDTO>> PostDeclaracao([FromBody] DeclaracaoDTO dto)
     {
+        var consulta = await _context.Consulta.FindAsync(dto.IdAgendamento);
+        if (consulta != null && !await _context.PodeVer(User, consulta.Idalunos)) return Forbid();
+        if (consulta == null || !consulta.Status.StartsWith("REALIZ"))
+            return Conflict(new { mensagem = "Declaração disponível só após o atendimento." });
+
+        var existente = await _context.Declaracaos
+            .FirstOrDefaultAsync(d => d.Idagendamento == dto.IdAgendamento);
+        if (existente != null)
+            return Ok(new DeclaracaoDTO
+            {
+                IdDeclaracao = existente.Iddeclaracao,
+                IdAgendamento = existente.Idagendamento,
+                Data = existente.DataAtendimento,
+                Emitido = existente.Emitido,
+                Codigo = existente.CodigoValidacao
+            });
+
         var declaracao = new Declaracao
         {
             Idagendamento = dto.IdAgendamento,
-            DataAtendimento = dto.Data,
+            DataAtendimento = consulta.DataHora,
             Emitido = DateTime.Now,
             CodigoValidacao = Guid.NewGuid().ToString("N")[..12].ToUpper()
         };

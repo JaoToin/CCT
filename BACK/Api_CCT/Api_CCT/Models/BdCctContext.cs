@@ -418,7 +418,7 @@ public partial class BdCctContext : DbContext
                 .HasMaxLength(250)
                 .HasColumnName("endereco");
             entity.Property(e => e.Especialidade)
-                .HasColumnType("json")
+                .HasColumnType("text")
                 .HasColumnName("especialidade");
             entity.Property(e => e.NomeInstituicao)
                 .HasMaxLength(250)

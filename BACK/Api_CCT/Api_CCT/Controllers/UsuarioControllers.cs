@@ -1,4 +1,6 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Api_CCT.Service;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class UsuariosController : ControllerBase
@@ -19,6 +22,7 @@ public class UsuariosController : ControllerBase
         _senhaService = senhaService;
     }
 
+    [Authorize(Roles = "Psicologo")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<UsuarioDTO>>> GetUsuarios()
     {
@@ -37,9 +41,11 @@ public class UsuariosController : ControllerBase
         return Ok(usuarios);
     }
 
+    [AllowAnonymous]
     [HttpPost]
     public async Task<ActionResult<UsuarioDTO>> PostUsuario([FromBody] UsuarioDTO dto)
     {
+        if (dto.Perfil != "Aluno" && !User.IsInRole("Psicologo")) return Forbid();
         if (string.IsNullOrWhiteSpace(dto.Senha))
             return BadRequest(new { mensagem = "A senha é obrigatória." });
 

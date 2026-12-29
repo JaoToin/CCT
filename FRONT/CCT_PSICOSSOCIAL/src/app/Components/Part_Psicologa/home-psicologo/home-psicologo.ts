@@ -1,3 +1,4 @@
+import { Respiracao } from '../../../respiracao/respiracao';
 import { ChangeDetectorRef, Component, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -17,7 +18,7 @@ interface ConsultaDashboard {
 @Component({
   selector: 'app-home-psicologo',
   standalone: true,
-  imports: [DatePipe, RouterLink, MenuPsicologo, Rodape],
+  imports: [DatePipe, RouterLink, MenuPsicologo, Rodape, Respiracao],
   templateUrl: './home-psicologo.html',
   styleUrl: './home-psicologo.css',
 })
@@ -136,12 +137,13 @@ atualizarMetricas() {
     const hojeLista = todas.filter(
       (item) =>
         this.isHoje(item.consulta.DataHora) &&
-        (item.consulta.Status || '').toUpperCase().startsWith('AGEND')
+        !(item.consulta.Status || '').toUpperCase().startsWith('CANCEL')
     );
     this.consultasDoDia.set(hojeLista);
 
     this.totalHoje = hojeLista.length;
-    this.pendentesConfirmacao = hojeLista.length;
+    this.pendentesConfirmacao = hojeLista.filter((i) =>
+      i.consulta.Status.toUpperCase().startsWith('AGEND')).length;
 
     const limiteSemana = Date.now() - 7 * 24 * 60 * 60 * 1000;
     this.concluidasSemana = todas.filter(
@@ -150,7 +152,14 @@ atualizarMetricas() {
         item.consulta.DataHora.getTime() >= limiteSemana
     ).length;
   }
-  
+
+  marcarRealizado(consulta: ConsultaModule) {
+    this.consultaService.atualizarStatus(consulta.IdConsulta, 'REALIZADA').subscribe({
+      next: () => this.carregarPainel(),
+      error: () => (this.mensagemErro = 'Não foi possível atualizar o atendimento.'),
+    });
+  }
+
   classeStatus(status: string): string {
     const st = (status || '').toUpperCase();
     if (st.startsWith('REALIZ')) return 'status-pill realizada';

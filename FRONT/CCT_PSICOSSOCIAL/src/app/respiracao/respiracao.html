@@ -1,0 +1,18 @@
+<section class="resp" aria-label="Exercício de respiração">
+  <div class="resp-texto">
+    <h3>Um momento para respirar</h3>
+    <p>Inspire pelo nariz, solte devagar pela boca. Siga o círculo, sem pressa:
+      são {{ total }} ciclos, uns 50 segundos.</p>
+    <button type="button" class="resp-btn" (click)="alternar()">
+      {{ ativo() ? 'Parar' : fase() === 'fim' ? 'Repetir' : 'Começar' }}
+    </button>
+    <small>Ciclos: {{ ciclos() }} de {{ total }}</small>
+  </div>
+
+  <div class="resp-area">
+    <div class="resp-circulo" [class.cheio]="fase() === 'inspire'"
+         [style.transition-duration.s]="duracao()">
+      <span aria-live="polite">{{ rotulo() }}</span>
+    </div>
+  </div>
+</section>

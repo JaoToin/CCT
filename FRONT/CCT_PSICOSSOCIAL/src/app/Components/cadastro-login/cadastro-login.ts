@@ -116,7 +116,16 @@ export class CadastroLogin {
         }
 
         if (this.perfil === 'Aluno') {
-          this.cadastrarFluxoAluno(novoIdUsuario);
+          this.authService.login({ email: this.email.trim(), senha: this.senhaUsuario }).subscribe({
+            next: (res: any) => {
+              localStorage.setItem('cct_token', res.token);
+              this.cadastrarFluxoAluno(novoIdUsuario);
+            },
+            error: () => {
+              this.enviando = false;
+              this.mensagemErro = 'Conta criada, mas não foi possível concluir o cadastro.';
+            },
+          });
         } else if (this.perfil === 'Psicologo') {
           this.cadastrarFluxoPsicologo(novoIdUsuario);
         } else {
@@ -277,6 +286,7 @@ cadastrarFluxoAluno(idUsuarioCriado: number) {
   }
 
   limpar() {
+    if (this.perfil === 'Aluno') this.authService.sair();
     this.email = '';
     this.senhaUsuario = '';
     this.aceitoLGPD = false;

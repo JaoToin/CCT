@@ -1,3 +1,4 @@
+import { gerarPdf } from '../../../Utils/pdf';
 import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -90,23 +91,9 @@ export class MeusAgendamentos {
   }
 
   private gerarArquivoDeclaracao(consulta: ConsultaModule, declaracao: DeclaracaoModule) {
-    const html = `<!doctype html>
-<html lang="pt-BR">
-<head><meta charset="utf-8"><title>Declaração de Comparecimento</title></head>
-<body style="font-family: Arial, sans-serif; padding: 40px;">
-  <h2>Declaração de Comparecimento — CCT Psicossocial</h2>
-  <p>Declaramos que <strong>${this.nomeAluno}</strong> compareceu ao atendimento psicossocial.</p>
-  <p><strong>Código de validação:</strong> ${declaracao.CodigoValidacao || consulta.IdConsulta}</p>
-  <button onclick="window.print()">Imprimir / Salvar PDF</button>
-</body>
-</html>`;
-
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `declaracao-${consulta.IdConsulta}.html`;
-    a.click();
-    URL.revokeObjectURL(url);
+    gerarPdf('Declaração de Comparecimento', [
+      ['Data e horário', consulta.DataHora.toLocaleString('pt-BR')],
+      ['Código de validação', declaracao.CodigoValidacao],
+    ], `Declaramos que ${this.nomeAluno} compareceu a atendimento nesta unidade escolar.`);
   }
 }

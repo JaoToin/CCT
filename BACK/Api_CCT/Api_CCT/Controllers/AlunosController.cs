@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class AlunosController : ControllerBase
@@ -16,6 +19,7 @@ public class AlunosController : ControllerBase
         _context = context;
     }
 
+    [Authorize(Roles = "Psicologo")]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AlunoDTO>>> GetAlunos()
     {
@@ -41,6 +45,7 @@ public class AlunosController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<AlunoDTO>> GetAluno(int id)
     {
+        if (!await _context.PodeVer(User, id)) return Forbid();
         var a = await _context.Alunos.FindAsync(id);
         if (a == null) return NotFound();
 
@@ -58,9 +63,11 @@ public class AlunosController : ControllerBase
         });
     }
 
+    [Authorize(Roles = "Aluno")]
     [HttpPost]
     public async Task<ActionResult<AlunoDTO>> PostAluno([FromBody] AlunoDTO dto)
     {
+        if (dto.Idusuario != User.UsuarioId()) return Forbid();
         var aluno = new Aluno
         {
             Idusuario = dto.Idusuario,
@@ -83,6 +90,7 @@ public class AlunosController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutAluno(int id, [FromBody] AlunoDTO dto)
     {
+        if (!await _context.PodeVer(User, id)) return Forbid();
         var aluno = await _context.Alunos.FindAsync(id);
         if (aluno == null) return NotFound();
 
@@ -96,6 +104,7 @@ public class AlunosController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "Psicologo")]
     [HttpDelete("{id}")]
 
     public async Task<IActionResult> DeleteAluno(int id)

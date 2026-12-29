@@ -1,3 +1,4 @@
+import { Respiracao } from '../../../respiracao/respiracao';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { Rodape } from '../../../rodape/rodape';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, MenuAluno, Rodape],
+  imports: [CommonModule, RouterLink, MenuAluno, Rodape, Respiracao],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

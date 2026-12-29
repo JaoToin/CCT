@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize(Roles = "Psicologo")]
 [ApiController]
 [Route("api/[controller]")]
 public class ProntuariosController : ControllerBase
@@ -19,6 +22,7 @@ public class ProntuariosController : ControllerBase
     [HttpGet("aluno/{idAluno}/psicologo/{idPsicologo}")]
     public async Task<ActionResult<IEnumerable<ProntuarioDTO>>> GetHistoricoAluno(int idAluno, int idPsicologo)
     {
+        idPsicologo = await _context.PsicologoId(User);
         var prontuarios = await _context.Prontuarios
             .Where(p => p.Idalunos == idAluno && p.Idpsicologos == idPsicologo)
             .OrderBy(p => p.NumeroSessao)
@@ -43,10 +47,16 @@ public class ProntuariosController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ProntuarioDTO>> PostProntuario([FromBody] ProntuarioDTO dto)
     {
+        dto.IdPsicologo = await _context.PsicologoId(User);
+        if (!await _context.Consulta.AnyAsync(c => c.Idagendamento == dto.IdAgendamento
+                && c.Idalunos == dto.IdAluno && c.Idpsicologos == dto.IdPsicologo))
+            return Forbid();
+        var sessao = await _context.Prontuarios.CountAsync(p => p.Idalunos == dto.IdAluno) + 1;
         var prontuario = new Prontuario
         {
             Idpsicologos = dto.IdPsicologo,
             Idalunos = dto.IdAluno,
+            NumeroSessao = sessao,
             Idagendamento = dto.IdAgendamento,
             RegistroEvolucao = dto.Evolucao,
             Hipotese = dto.Hipotese,

@@ -84,6 +84,8 @@
     </div>
   </section>
 
+  <section class="container" style="padding:40px 0"><app-respiracao></app-respiracao></section>
+
   <section class="atendimentos-secao">
     <div class="container">
       <div class="cabecalho-secao">
@@ -120,6 +122,11 @@
                 <span [class]="classeStatus(item.consulta.Status)">
                   {{ rotuloStatus(item.consulta.Status) }}
                 </span>
+                @if (item.consulta.Status.toUpperCase().startsWith('AGEND')) {
+                  <button type="button" class="btn-secundario btn-pequeno" (click)="marcarRealizado(item.consulta)">
+                    Marcar realizado
+                  </button>
+                }
                 <a
                   [routerLink]="['/psicologa/prontuario']"
                   [queryParams]="{ aluno: idDoAluno(item.aluno) }"

@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ContatosEmergenciaController : ControllerBase
@@ -19,6 +22,7 @@ public class ContatosEmergenciaController : ControllerBase
     [HttpGet("aluno/{idAluno}")]
     public async Task<ActionResult<IEnumerable<ContatoEmergenciaDTO>>> GetPorAluno(int idAluno)
     {
+        if (!await _context.PodeVer(User, idAluno)) return Forbid();
         var contatos = await _context.Contatosemergencia
             .Where(c => c.Idalunos == idAluno)
             .Select(c => new ContatoEmergenciaDTO
@@ -37,6 +41,7 @@ public class ContatosEmergenciaController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ContatoEmergenciaDTO>> PostContato([FromBody] ContatoEmergenciaDTO dto)
     {
+        if (!await _context.PodeVer(User, dto.IdAluno)) return Forbid();
         var contato = new Contatosemergencium
         {
             Idalunos = dto.IdAluno,

@@ -113,7 +113,9 @@
                 </small>
                 <small>{{ item.MotivoTecnico }}</small>
               </div>
-              <span class="pg-tag">{{ item.Prioridade }}</span>
+              <span class="pg-tag" [class.verde]="item.Prioridade === 'baixa'"
+                [class.amarelo]="item.Prioridade === 'média'" [class.vermelho]="item.Prioridade === 'alta'">{{ item.Prioridade }}</span>
+              <button type="button" class="pg-btn" (click)="baixarPdf(item)">PDF</button>
             </article>
           }
         </div>

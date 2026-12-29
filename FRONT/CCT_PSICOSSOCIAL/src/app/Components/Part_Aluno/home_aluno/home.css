@@ -25,10 +25,10 @@
 
 .banner-texto h1 {
   color: var(--roxo);
-  font-size: clamp(38px, 4.5vw, 68px);
+  font-size: clamp(30px, 4.5vw, 46px);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -2px;
+  letter-spacing: -0.5px;
   margin-bottom: 20px;
 }
 
@@ -74,15 +74,15 @@
   background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
   color: var(--branco);
   padding: 15px 28px;
-  border-radius: 35px;
+  border-radius: 12px;
   font-weight: 600;
   transition: 0.3s;
-  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.15);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-principal:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-secundario {
@@ -93,21 +93,21 @@
   border: 1.5px solid var(--roxo);
   color: var(--roxo);
   padding: 14px 25px;
-  border-radius: 35px;
+  border-radius: 12px;
   font-weight: 600;
   transition: 0.3s;
 }
 
 .btn-secundario:hover {
   background: var(--lilas);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .banner-imagem {
   height: 430px;
   position: relative;
   overflow: hidden;
-  border-radius: 25px 0 0 25px;
+  border-radius: 16px 0 0 16px;
 }
 
 .banner-imagem img {
@@ -134,15 +134,15 @@
   align-items: center;
   gap: 18px;
   padding: 25px;
-  border-radius: 28px;
+  border-radius: 16px;
   background: linear-gradient(145deg, #faf6fc, #f5edf8);
   border: 1px solid #eee4f3;
   transition: 0.3s;
 }
 
 .servico-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(75, 23, 111, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .servico-icone {
@@ -191,7 +191,7 @@
 .sobre-imagem {
   height: 260px;
   overflow: hidden;
-  border-radius: 20px 100px 20px 20px;
+  border-radius: 16px 16px 16px 16px;
 }
 
 .sobre-imagem img {
@@ -227,7 +227,7 @@
 
 .mensagem {
   padding: 35px;
-  border-radius: 35px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #eee0f4, #e7d5ef);
   text-align: center;
 }
@@ -285,13 +285,13 @@
   padding: 35px;
   background: var(--lilas-suave);
   border: 1px solid #eee4f3;
-  border-radius: 25px;
+  border-radius: 16px;
   transition: 0.3s;
 }
 
 .projeto-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 30px rgba(75, 23, 111, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .projeto-card h3 {
@@ -344,13 +344,13 @@
 @media (max-width: 768px) {
   .banner-conteudo { grid-template-columns: 1fr; gap: 0; }
   .banner-texto { padding: 45px 0 30px; }
-  .banner-texto h1 { font-size: 42px; letter-spacing: -1px; }
+  .banner-texto h1 { font-size: 42px; letter-spacing: -0.5px; }
   .banner-texto h2 { font-size: 20px; gap: 10px; }
   .banner-texto h2 span { width: 30px; }
   .banner-texto p { font-size: 16px; }
   .banner-botoes { flex-direction: column; align-items: flex-start; }
   .btn-principal, .btn-secundario { width: 100%; text-align: center; }
-  .banner-imagem { height: 260px; border-radius: 25px; margin-bottom: 30px; }
+  .banner-imagem { height: 260px; border-radius: 16px; margin-bottom: 30px; }
   .servicos-grid, .sobre-conteudo, .projetos-grid { grid-template-columns: 1fr; }
   .mensagem { grid-column: auto; padding: 30px 20px; }
 }

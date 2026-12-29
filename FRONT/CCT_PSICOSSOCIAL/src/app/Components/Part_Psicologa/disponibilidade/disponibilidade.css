@@ -95,9 +95,9 @@
 .bloco-card {
   background: var(--branco);
   padding: 32px;
-  border-radius: 28px;
+  border-radius: 16px;
   border: 1px solid #eee4f3;
-  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.04);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .bloco-card h2 {
@@ -127,7 +127,7 @@
 
 .dia-item {
   padding: 18px 20px;
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--lilas-suave);
   border: 1.5px solid #eee4f3;
 }
@@ -168,7 +168,7 @@
   background: transparent;
   color: var(--rosa);
   padding: 5px 12px;
-  border-radius: 20px;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -233,18 +233,18 @@
   color: var(--branco);
   padding: 15px 24px;
   border: none;
-  border-radius: 35px;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.3s;
-  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.15);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-principal:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.25);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-full {
@@ -253,7 +253,7 @@
 
 .aviso-card {
   padding: 26px;
-  border-radius: 26px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #eee0f4, #e7d5ef);
   text-align: center;
 }

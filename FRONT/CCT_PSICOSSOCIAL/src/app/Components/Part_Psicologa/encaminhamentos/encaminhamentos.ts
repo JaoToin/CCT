@@ -1,3 +1,4 @@
+import { gerarPdf } from '../../../Utils/pdf';
 import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -116,6 +117,19 @@ export class Encaminhamentos {
         this.mensagemErro = 'Não foi possível emitir o encaminhamento.';
       },
     });
+  }
+
+  baixarPdf(item: EncaminhamentosModule) {
+    const aluno = this.alunos().find((a) => this.obterIdAluno(a) === Number(this.idAluno));
+    gerarPdf('Encaminhamento', [
+      ['Estudante', aluno ? this.obterNome(aluno) : ''],
+      ['Destino', this.nomeRede(item.IdRedeDeApoio)],
+      ['Profissional solicitado', item.TipoProfissional],
+      ['Prioridade', item.Prioridade],
+      ['Motivo', item.MotivoTecnico],
+      ['Data', item.DataEmissao.toLocaleDateString('pt-BR')],
+      ['Emitido por', this.nomePsicologo],
+    ], 'Documento confidencial.');
   }
 
   limpar() {

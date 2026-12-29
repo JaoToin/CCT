@@ -15,6 +15,7 @@ import { Prontuario } from './Components/Part_Psicologa/prontuario/prontuario';
 import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/encaminhamentos';
 import { HomePsicologo } from './Components/Part_Psicologa/home-psicologo/home-psicologo';
 import { RedeApoio } from './Components/Part_Psicologa/rede-apoio/rede-apoio';
+import { Relatorios } from './Components/Part_Psicologa/relatorios/relatorios';
 
 export const routes: Routes = [
   {
@@ -70,6 +71,9 @@ export const routes: Routes = [
     component: RedeApoio,
     canActivate: [perfilGuard('Psicologo')],
   },
+  { path: 'psicologa/relatorios',
+   component: Relatorios,
+   canActivate: [perfilGuard('Psicologo')] },
 
   // Rota curinga
   {

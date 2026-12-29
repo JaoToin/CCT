@@ -1,0 +1,83 @@
+<app-menu-psicologo></app-menu-psicologo>
+
+<main class="rel">
+  <h1>Dashboard e Relatórios</h1>
+
+  @if (resumo(); as r) {
+    <section class="rel-cards">
+      <div class="rel-card"><span>{{ r.alunosAtendidos }}</span><small>Alunos atendidos</small></div>
+      <div class="rel-card"><span>{{ total('AGEND') }}</span><small>Agendados</small></div>
+      <div class="rel-card"><span>{{ total('REALIZ') }}</span><small>Realizados</small></div>
+      <div class="rel-card"><span>{{ total('CANCEL') }}</span><small>Cancelados</small></div>
+      <div class="rel-card"><span>{{ r.relatorios }}</span><small>Relatórios</small></div>
+    </section>
+
+    <section class="rel-graficos">
+      <div class="rel-bloco">
+        <h2>Atendimentos por mês</h2>
+        @for (m of r.porMes; track $index) {
+          <div class="rel-barra"><b>{{ meses[m['mes']] }}/{{ m['ano'] }}</b>
+            <i [style.width]="largura(m.total, r.porMes)"></i><em>{{ m.total }}</em></div>
+        } @empty { <p class="rel-vazio">Sem dados ainda.</p> }
+      </div>
+      <div class="rel-bloco">
+        <h2>Encaminhamentos por prioridade</h2>
+        @for (p of r.porPrioridade; track $index) {
+          <div class="rel-barra"><b>{{ p['prioridade'] }}</b>
+            <i [style.width]="largura(p.total, r.porPrioridade)"></i><em>{{ p.total }}</em></div>
+        } @empty { <p class="rel-vazio">Sem dados ainda.</p> }
+      </div>
+    </section>
+  }
+
+  <section class="rel-bloco">
+    <h2>Novo relatório</h2>
+    @if (erro) { <p class="rel-msg erro">{{ erro }}</p> }
+    @if (ok) { <p class="rel-msg ok">{{ ok }}</p> }
+
+    <div class="rel-tipos">
+      <label><input type="radio" name="tipo" value="SESSAO" [(ngModel)]="tipo"> <b>Relatório de sessão</b>
+        <small>Conversa com o aluno. Só você acessa.</small></label>
+      <label><input type="radio" name="tipo" value="TECNICO" [(ngModel)]="tipo"> <b>Relatório técnico</b>
+        <small>Pode ser compartilhado com a gestão.</small></label>
+    </div>
+
+    <label>Aluno
+      <select name="aluno" [(ngModel)]="idAluno" (ngModelChange)="selecionar()">
+        <option [ngValue]="0">Selecione</option>
+        @for (a of alunos(); track $index) { <option [ngValue]="idDe(a)">{{ nomeDe(a) }}</option> }
+      </select>
+    </label>
+    <label>Título <input name="titulo" maxlength="120" [(ngModel)]="titulo"></label>
+    <label>Demanda <textarea name="demanda" rows="2" [(ngModel)]="demanda"></textarea></label>
+    <label>{{ tipo === 'SESSAO' ? 'O que aconteceu na conversa' : 'Procedimentos e análise' }}
+      <textarea name="descricao" rows="5" [(ngModel)]="descricao"></textarea></label>
+    <label>Conclusão <textarea name="conclusao" rows="2" [(ngModel)]="conclusao"></textarea></label>
+
+    @if (tipo === 'TECNICO') {
+      <label class="rel-check"><input type="checkbox" name="comp" [(ngModel)]="compartilhado">
+        Disponibilizar para a gestão ao finalizar (não escreva o nome do aluno)</label>
+    }
+    <button type="button" class="rel-btn" (click)="salvar()">Salvar rascunho</button>
+  </section>
+
+  <section class="rel-bloco">
+    <h2>Relatórios do aluno</h2>
+    @for (r of lista(); track r.idRelatorio) {
+      <article class="rel-item">
+        <div>
+          <strong>{{ r.titulo }}</strong>
+          <small>{{ r.tipo === 'TECNICO' ? 'Técnico' : 'Sessão' }} · {{ r.data | date:'dd/MM/yyyy' }}
+            · {{ r.finalizado ? 'Finalizado' : 'Rascunho' }}
+            @if (r.compartilhado) { · Compartilhado com a gestão }</small>
+        </div>
+        <div class="rel-acoes">
+          @if (!r.finalizado) { <button type="button" (click)="finalizar(r)">Finalizar</button> }
+          @if (r.finalizado) { <button type="button" (click)="pdf(r)">PDF</button> }
+        </div>
+      </article>
+    } @empty { <p class="rel-vazio">Selecione um aluno para ver os relatórios.</p> }
+  </section>
+</main>
+
+<app-rodape></app-rodape>

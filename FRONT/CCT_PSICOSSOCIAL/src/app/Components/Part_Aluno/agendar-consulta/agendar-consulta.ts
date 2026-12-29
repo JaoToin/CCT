@@ -125,25 +125,9 @@ export class AgendarConsulta {
 
     this.consultaService.adicionarConsulta(consulta).subscribe({
       next: () => {
-        const agendaOcupada: any = {
-          idAgenda: this.agendaSelecionada!.IdAgenda,
-          idPsicologo: this.agendaSelecionada!.IdPsicologo,
-          dia: Number(this.agendaSelecionada!.Dia),
-          hora: this.agendaSelecionada!.Hora,
-          local: this.agendaSelecionada!.LocalUnidade,
-          status: 'OCUPADO',
-        };
-
-        this.agendaService.alterarAgenda(agendaOcupada).subscribe({
-          next: () => {
-            this.enviado = true;
-            this.limpar();
-            this.carregarAgendasDisponiveis();
-          },
-          error: () => {
-            this.enviado = true;
-          },
-        });
+        this.enviado = true;
+        this.limpar();
+        this.carregarAgendasDisponiveis();
       },
       error: (err) => {
         console.log('Erro ao confirmar agendamento:', err);

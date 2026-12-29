@@ -1,10 +1,13 @@
-﻿using Api_CCT.DTO;
+﻿using Microsoft.AspNetCore.Authorization;
+using Api_CCT.Service;
+using Api_CCT.DTO;
 using Api_CCT.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api_CCT.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class AgendaController : ControllerBase
@@ -35,6 +38,7 @@ public class AgendaController : ControllerBase
         return Ok(horarios);
     }
 
+    [Authorize(Roles = "Psicologo")]
     [HttpPost]
     public async Task<ActionResult<AgendaDTO>> PostAgenda([FromBody] AgendaDTO dto)
     {
@@ -55,6 +59,7 @@ public class AgendaController : ControllerBase
         return Ok(dto);
     }
 
+    [Authorize(Roles = "Psicologo")]
     [HttpPut("{id}")]
     public async Task<IActionResult> PutAgenda(int id, [FromBody] AgendaDTO dto)
     {
@@ -73,6 +78,7 @@ public class AgendaController : ControllerBase
         return Ok(dto);
     }
 
+    [Authorize(Roles = "Psicologo")]
     [HttpDelete("{id}")]
 
     public async Task<IActionResult> DeleteAgenda(int id)

@@ -103,9 +103,9 @@ a {
 .form-card {
   background: var(--branco);
   padding: 38px;
-  border-radius: 30px;
+  border-radius: 16px;
   border: 1px solid #eee4f3;
-  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.04);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -193,7 +193,7 @@ a {
 .campo textarea:focus {
   border-color: var(--roxo);
   background: var(--branco);
-  box-shadow: 0 0 0 4px rgba(75, 23, 111, 0.08);
+  box-shadow:0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .campo textarea {
@@ -217,7 +217,7 @@ a {
   align-items: center;
   gap: 14px;
   padding: 18px;
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1.5px solid #e4d4ec;
   background: #fcf9fe;
   cursor: pointer;
@@ -237,7 +237,7 @@ a {
 .opcao-item.selecionado {
   border-color: var(--roxo);
   background: var(--lilas);
-  box-shadow: 0 8px 20px rgba(75, 23, 111, 0.12);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .opcao-icone {
@@ -334,7 +334,7 @@ a {
   background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
   border-color: var(--roxo);
   color: var(--branco);
-  box-shadow: 0 8px 18px rgba(75, 23, 111, 0.22);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-horario.ativo div,
@@ -380,7 +380,7 @@ a {
 }
 
 .card-emocao:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--roxo-claro);
   background: #f5ecfa;
 }
@@ -388,7 +388,7 @@ a {
 .card-emocao.selecionado {
   background: linear-gradient(145deg, #f3eaf7, #fce6f0);
   border-color: var(--roxo);
-  box-shadow: 0 6px 16px rgba(75, 23, 111, 0.14);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
   transform: translateY(-2px);
 }
 
@@ -439,7 +439,7 @@ a {
   background: var(--roxo);
   border-color: var(--roxo);
   color: var(--branco);
-  box-shadow: 0 6px 16px rgba(75, 23, 111, 0.2);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .card-urgencia.selecionado strong,
@@ -512,18 +512,18 @@ a {
   color: var(--branco);
   padding: 15px 30px;
   border: none;
-  border-radius: 35px;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.3s;
-  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.18);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-principal:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.28);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .btn-principal:disabled {
@@ -539,7 +539,7 @@ a {
   border: 1.5px solid var(--roxo);
   color: var(--roxo);
   padding: 14px 24px;
-  border-radius: 35px;
+  border-radius: 12px;
   font-size: 14.5px;
   font-weight: 600;
   transition: 0.3s;
@@ -552,7 +552,7 @@ a {
 
 .alerta-sucesso {
   padding: 20px 22px;
-  border-radius: 20px;
+  border-radius: 16px;
   background: #eaf9d7;
   border: 1.5px solid #bfe68c;
   color: #234404;
@@ -590,9 +590,9 @@ a {
 .resumo-card {
   background: var(--branco);
   padding: 30px;
-  border-radius: 28px;
+  border-radius: 16px;
   border: 1px solid #eee4f3;
-  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.04);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .resumo-card h3 {
@@ -642,7 +642,7 @@ a {
 
 .aviso-card {
   padding: 28px;
-  border-radius: 28px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #eee0f4, #e7d5ef);
   text-align: center;
 }
@@ -667,7 +667,7 @@ a {
 
 .urgencia-card {
   padding: 24px 26px;
-  border-radius: 26px;
+  border-radius: 16px;
   background: #fff4f8;
   border: 1.5px solid #ffd4e5;
 }

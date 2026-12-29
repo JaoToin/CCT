@@ -90,4 +90,35 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+// Conta inicial, só em desenvolvimento e só se ainda não existir nenhuma psicóloga
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<BdCctContext>();
+    if (!db.Psicologos.Any())
+    {
+        var senhas = scope.ServiceProvider.GetRequiredService<SenhaService>();
+        var cripto = scope.ServiceProvider.GetRequiredService<CriptografiaService>();
+        db.Psicologos.Add(new Psicologo
+        {
+            IdusuarioNavigation = new Usuario
+            {
+                Email = "psicologa@cct.local",
+                SenhaUsuario = senhas.GerarHash("Trocar@123"),
+                Perfil = "Psicologo",
+                Ativo = 1,
+                AceitoLgpd = DateTime.Now
+            },
+            NomePsicologo = "Psicóloga Teste",
+            Cpf = "00000000000",
+            CpfIndice = cripto.GerarIndiceBusca("00000000000"),
+            CrpNumero = "00/00000",
+            CrpUf = "SE"
+        });
+        db.SaveChanges();
+    }
+}
+
+app.Run();
+
 app.Run();

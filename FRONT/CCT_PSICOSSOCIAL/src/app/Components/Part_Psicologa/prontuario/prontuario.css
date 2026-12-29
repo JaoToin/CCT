@@ -26,7 +26,7 @@
 .pagina-hero h1 {
   margin-bottom: 14px;
   color: var(--roxo);
-  font-size: clamp(32px, 4vw, 50px);
+  font-size: clamp(30px, 4vw, 46px);
   font-weight: 800;
   line-height: 1.1;
 }
@@ -74,10 +74,10 @@
 
 .form-card {
   padding: 40px;
-  border-radius: 30px;
+  border-radius: 16px;
   background: var(--branco);
   border: 1px solid #eee4f3;
-  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.05);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .ficha-aluno {
@@ -87,7 +87,7 @@
   margin-bottom: 35px;
   padding: 20px 24px;
   border-left: 5px solid var(--roxo-claro);
-  border-radius: 0 20px 20px 0;
+  border-radius: 0 16px 16px 0;
   background: var(--lilas-suave);
 }
 
@@ -214,7 +214,7 @@
 .btn-principal {
   padding: 15px 34px;
   border: none;
-  border-radius: 35px;
+  border-radius: 12px;
   background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
   color: var(--branco);
   font-family: inherit;
@@ -258,10 +258,10 @@
 
 .historico-card {
   padding: 34px;
-  border-radius: 30px;
+  border-radius: 16px;
   background: var(--branco);
   border: 1px solid #eee4f3;
-  box-shadow: 0 10px 30px rgba(75, 23, 111, 0.05);
+  box-shadow: 0 2px 12px rgba(75, 23, 111, 0.07);
 }
 
 .linha-tempo {
@@ -350,7 +350,7 @@
 
 .aviso-card {
   padding: 28px;
-  border-radius: 30px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #eee0f4, #e7d5ef);
   color: var(--roxo);
   text-align: center;
