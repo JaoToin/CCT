@@ -1,34 +1,7 @@
 <app-menu-psicologo></app-menu-psicologo>
 
 <main class="rel">
-  <h1>Dashboard e Relatórios</h1>
-
-  @if (resumo(); as r) {
-    <section class="rel-cards">
-      <div class="rel-card"><span>{{ r.alunosAtendidos }}</span><small>Alunos atendidos</small></div>
-      <div class="rel-card"><span>{{ total('AGEND') }}</span><small>Agendados</small></div>
-      <div class="rel-card"><span>{{ total('REALIZ') }}</span><small>Realizados</small></div>
-      <div class="rel-card"><span>{{ total('CANCEL') }}</span><small>Cancelados</small></div>
-      <div class="rel-card"><span>{{ r.relatorios }}</span><small>Relatórios</small></div>
-    </section>
-
-    <section class="rel-graficos">
-      <div class="rel-bloco">
-        <h2>Atendimentos por mês</h2>
-        @for (m of r.porMes; track $index) {
-          <div class="rel-barra"><b>{{ meses[m['mes']] }}/{{ m['ano'] }}</b>
-            <i [style.width]="largura(m.total, r.porMes)"></i><em>{{ m.total }}</em></div>
-        } @empty { <p class="rel-vazio">Sem dados ainda.</p> }
-      </div>
-      <div class="rel-bloco">
-        <h2>Encaminhamentos por prioridade</h2>
-        @for (p of r.porPrioridade; track $index) {
-          <div class="rel-barra"><b>{{ p['prioridade'] }}</b>
-            <i [style.width]="largura(p.total, r.porPrioridade)"></i><em>{{ p.total }}</em></div>
-        } @empty { <p class="rel-vazio">Sem dados ainda.</p> }
-      </div>
-    </section>
-  }
+  <h1>Relatórios</h1>
 
   <section class="rel-bloco">
     <h2>Novo relatório</h2>

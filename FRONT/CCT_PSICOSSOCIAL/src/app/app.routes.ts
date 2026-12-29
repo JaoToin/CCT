@@ -15,8 +15,11 @@ import { Prontuario } from './Components/Part_Psicologa/prontuario/prontuario';
 import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/encaminhamentos';
 import { HomePsicologo } from './Components/Part_Psicologa/home-psicologo/home-psicologo';
 import { RedeApoio } from './Components/Part_Psicologa/rede-apoio/rede-apoio';
-import { Relatorios } from './Components/Part_Psicologa/relatorios/relatorios';
-
+import { DashboardPsicologo } from './Components/Part_Psicologa/dashboard-psicologo/dashboard-psicologo';
+import { Relatorios } from './Components/Part_Psicologa/relatorios copy/relatorios';
+// Part_Gestao
+import { DashboardGestao } from './Components/Part_Gestao/gestao/dashboard-gestao';
+import { RelatoriosGestao } from './Components/Part_Gestao/gestao/relatorios-gestao';
 export const routes: Routes = [
   {
     path: '',
@@ -73,7 +76,12 @@ export const routes: Routes = [
   },
   { path: 'psicologa/relatorios',
    component: Relatorios,
-   canActivate: [perfilGuard('Psicologo')] },
+   canActivate: [perfilGuard('Psicologo')]
+   },
+   { path: 'psicologa/dashboard', component: DashboardPsicologo, canActivate: [perfilGuard('Psicologo')] },
+{ path: 'psicologa/relatorios', component: Relatorios, canActivate: [perfilGuard('Psicologo')] },
+{ path: 'gestao/dashboard', component: DashboardGestao, canActivate: [perfilGuard('Gestor')] },
+{ path: 'gestao/relatorios', component: RelatoriosGestao, canActivate: [perfilGuard('Gestor')] },
 
   // Rota curinga
   {

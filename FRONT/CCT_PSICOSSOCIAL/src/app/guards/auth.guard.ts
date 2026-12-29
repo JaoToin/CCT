@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 
-export const perfilGuard = (perfilEsperado: 'Aluno' | 'Psicologo'): CanActivateFn => {
+export const perfilGuard = (perfilEsperado: 'Aluno' | 'Psicologo' | 'Gestor'): CanActivateFn => {
   return () => {
     const router = inject(Router);
     const token = localStorage.getItem('cct_token');

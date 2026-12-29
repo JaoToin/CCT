@@ -137,3 +137,8 @@ body {
   color: #274a03;
   border: 1px solid #bfe68c;
 }
+
+
+/* Cole no FIM do src/styles.css: margem lateral confortável em todas as telas que usam .container */
+.container { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+@media (max-width: 640px) { .container { width: calc(100% - 32px); } }

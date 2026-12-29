@@ -28,7 +28,6 @@ export class Relatorios {
 
   ngOnInit() {
     this.alunoSrv.listarAlunos().subscribe((d) => this.alunos.set(d));
-    this.carregarResumo();
   }
 
   idDe(a: any): number { return Number(a?.idalunos ?? a?.Idalunos ?? a?.idAluno ?? a?.IdAluno) || 0; }
@@ -62,7 +61,6 @@ export class Relatorios {
         this.lista.update((l) => [r, ...l]);
         this.ok = 'Relatório salvo como rascunho.';
         this.titulo = this.demanda = this.descricao = this.conclusao = ''; this.compartilhado = false;
-        this.carregarResumo();
       },
       error: () => (this.erro = 'Não foi possível salvar o relatório.'),
     });

@@ -29,6 +29,7 @@ export class Encaminhamentos {
   idRede = 0;
   tipoProfissional = '';
   prioridade = 'média';
+  incluirMotivo = false;
   motivoTecnico = '';
 
   // Listas
@@ -109,7 +110,8 @@ export class Encaminhamentos {
     this.encaminhamentoService.adicionarEncaminhamento(enc).subscribe({
       next: (criado) => {
         this.listaEncaminhamentos.update((lista) => [criado, ...lista]);
-        this.mensagemSucesso = 'Encaminhamento emitido com sucesso!';
+        this.mensagemSucesso = 'Encaminhamento emitido. O PDF foi aberto para salvar ou imprimir.';
+        this.baixarPdf(criado);
         this.limpar();
       },
       error: (err) => {
@@ -119,17 +121,37 @@ export class Encaminhamentos {
     });
   }
 
+  incluirMotivoPdf() { return this.incluirMotivo; }
+
+  alunoAtual(): any {
+    return this.alunos().find((a) => this.obterIdAluno(a) === Number(this.idAluno));
+  }
+  redeAtual(): RedeApoioModule | undefined {
+    return this.redes().find((r) => r.IdRedeApoio === Number(this.idRede));
+  }
+  serieAluno(): string { const a = this.alunoAtual(); return a?.serieCurso ?? a?.SerieCurso ?? a?.Serie ?? ''; }
+  turnoAluno(): string { const a = this.alunoAtual(); return a?.turno ?? a?.Turno ?? ''; }
+  contagem(prioridade: string): number {
+    return this.listaEncaminhamentos().filter((e) => e.Prioridade === prioridade).length;
+  }
+
   baixarPdf(item: EncaminhamentosModule) {
-    const aluno = this.alunos().find((a) => this.obterIdAluno(a) === Number(this.idAluno));
-    gerarPdf('Encaminhamento', [
+    const aluno = this.alunoAtual();
+    const rede = this.redes().find((r) => r.IdRedeApoio === item.IdRedeDeApoio);
+    const campos: [string, unknown][] = [
       ['Estudante', aluno ? this.obterNome(aluno) : ''],
-      ['Destino', this.nomeRede(item.IdRedeDeApoio)],
-      ['Profissional solicitado', item.TipoProfissional],
+      ['Matrícula', aluno?.matricula ?? aluno?.Matricula ?? ''],
+      ['Encaminhado para', rede?.NomeInstituicao ?? ''],
+      ['Endereço', rede?.Endereco ?? ''],
+      ['Telefone', rede?.Telefone ?? ''],
+      ['Profissional indicado', item.TipoProfissional],
       ['Prioridade', item.Prioridade],
-      ['Motivo', item.MotivoTecnico],
-      ['Data', item.DataEmissao.toLocaleDateString('pt-BR')],
-      ['Emitido por', this.nomePsicologo],
-    ], 'Documento confidencial.');
+    ];
+    if (this.incluirMotivo) campos.push(['Motivo', item.MotivoTecnico]);
+    campos.push(['Emitido em', new Date(item.DataEmissao).toLocaleDateString('pt-BR')], ['Emitido por', this.nomePsicologo]);
+    gerarPdf('Encaminhamento', campos,
+      'Encaminhamos o(a) estudante abaixo para avaliação e acompanhamento no serviço indicado.',
+      { numero: String(item.IdEncaminhamento).padStart(5, '0') });
   }
 
   limpar() {

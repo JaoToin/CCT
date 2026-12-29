@@ -1,0 +1,23 @@
+@if (resumo) {
+  <section class="cards">
+    <div class="card"><span>{{ resumo.alunosAtendidos }}</span><small>Alunos atendidos</small></div>
+    <div class="card"><span>{{ total('AGEND') }}</span><small>Agendados</small></div>
+    <div class="card"><span>{{ total('REALIZ') }}</span><small>Realizados</small></div>
+    <div class="card"><span>{{ total('CANCEL') }}</span><small>Cancelados</small></div>
+    <div class="card"><span>{{ resumo.relatorios }}</span><small>Relatórios</small></div>
+  </section>
+  <section class="graficos">
+    <div class="bloco">
+      <h2>Atendimentos por mês</h2>
+      @for (m of resumo.porMes; track $index) {
+        <div class="barra"><b>{{ meses[m['mes']] }}/{{ m['ano'] }}</b><i [style.width]="largura(m.total, resumo.porMes)"></i><em>{{ m.total }}</em></div>
+      } @empty { <p class="vazio">Sem dados ainda.</p> }
+    </div>
+    <div class="bloco">
+      <h2>Encaminhamentos por prioridade</h2>
+      @for (p of resumo.porPrioridade; track $index) {
+        <div class="barra"><b>{{ p['prioridade'] }}</b><i [style.width]="largura(p.total, resumo.porPrioridade)"></i><em>{{ p.total }}</em></div>
+      } @empty { <p class="vazio">Sem dados ainda.</p> }
+    </div>
+  </section>
+} @else { <p class="vazio">Carregando indicadores...</p> }

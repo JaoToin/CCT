@@ -62,6 +62,12 @@ public class AuthController : ControllerBase
             }
         }
 
+        else if (usuario.Perfil.Equals("Gestor", StringComparison.OrdinalIgnoreCase))
+        {
+            idPerfilVinculado = usuario.Idusuario;
+            nomeExibicao = "Gestão";
+        }
+
         var token = GerarTokenJwt(usuario, idPerfilVinculado);
 
         return Ok(new

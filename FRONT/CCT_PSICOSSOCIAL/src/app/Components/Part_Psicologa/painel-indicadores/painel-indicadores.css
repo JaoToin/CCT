@@ -1,0 +1,12 @@
+:host { display: block; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.card { background: #fff; border: 1px solid #eee4f3; border-radius: 16px; padding: 20px; text-align: center; }
+.card span { display: block; font-size: 2.1rem; font-weight: 700; color: var(--roxo, #4b176f); }
+.card small { color: #76677f; }
+.graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.bloco { background: #fff; border: 1px solid #eee4f3; border-radius: 16px; padding: 22px; }
+.bloco h2 { font-size: 1.05rem; color: var(--roxo, #4b176f); margin: 0 0 14px; }
+.barra { display: grid; grid-template-columns: 90px 1fr 34px; align-items: center; gap: 10px; margin: 10px 0; }
+.barra i { height: 12px; border-radius: 8px; background: linear-gradient(90deg, #4b176f, #f65b9b); }
+.barra em { font-style: normal; text-align: right; }
+.vazio { color: #76677f; }
